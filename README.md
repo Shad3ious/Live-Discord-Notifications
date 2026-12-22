@@ -8,6 +8,8 @@
 
 A Stream Deck friendly PowerShell tool that sends "going live" notifications to one or many Discord servers via webhooks. Random or custom messages, optional role pings, DPAPI-encrypted config.
 
+**Live site:** [Live Discord Notifications](https://shad3ious.github.io/Live-Discord-Notifications/)
+
 ## Why
 
 If you stream on Twitch, YouTube, Kick, and TikTok at the same time, you probably announce your stream in a few different Discord servers. Doing it by hand every time you go live is annoying. Discord bots feel like overkill for a personal setup, and most of them want a bot token plus a hosted process running 24/7.
