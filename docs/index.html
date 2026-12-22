@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: everything loads from this site only. No inline script or style. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Live Discord Notifications - Shad3ious</title>
+  <meta name="description" content="A free Windows tool that posts to all your Discord servers when you go live. No bot, no hosting.">
+  <meta property="og:title" content="Live Discord Notifications">
+  <meta property="og:description" content="A free Windows tool that posts to all your Discord servers when you go live. No bot, no hosting.">
+  <meta property="og:type" content="website">
+  <script src="assets/site.js?v=1"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="https://shad3ious.github.io/#/"><span class="dot" aria-hidden="true"></span>shad3ious</a>
+    <nav class="switch" aria-label="Sections">
+      <a href="https://shad3ious.github.io/#/">Guides</a>
+      <a href="https://shad3ious.github.io/#/software" aria-current="true">Software</a>
+    </nav>
+    <button class="theme" id="theme" type="button" hidden><span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Dark</span></button>
+  </header>
+
+  <main id="main">
+    <a class="back" href="https://shad3ious.github.io/#/software"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>All software</a>
+
+    <h1>Live Discord Notifications</h1>
+    <p class="lead">Tells every one of your Discord servers that you are live, with one button press.</p>
+
+    <div class="actions">
+      <a class="btn main" href="https://github.com/Shad3ious/Live-Discord-Notifications/archive/refs/heads/main.zip">Download</a>
+      <a class="btn" href="https://github.com/Shad3ious/Live-Discord-Notifications">View source</a>
+    </div>
+    <p class="note">Downloads a ZIP file. No installer needed.</p>
+
+    <!-- SCREENSHOT: save a picture as docs/assets/screenshot.png, then delete this
+         line and the closing one below to show it.
+    <img class="shot" src="assets/screenshot.png" alt="The Live Discord Notifications window with a message box, a list of servers and a Go Live button">
+    -->
+
+    <div class="cols">
+      <div class="body">
+        <h2>What it does</h2>
+        <p>Press a button when you start streaming, and it posts to as many Discord servers as you like. Each post has a message, your stream links and a role ping if you want one.</p>
+        <p>It uses Discord webhooks, so there is no bot to host and nothing running in the background.</p>
+
+        <h2>What gets posted</h2>
+        <div class="sample">
+          <p><span>@Stream Alerts</span><br>Caffeine acquired. Stream starting now.</p>
+          <p>Watch From:<br><span>Twitch</span><br><span>YouTube</span><br><span>Kick</span></p>
+        </div>
+        <p>You choose the role, the links and the words. It comes with 15 messages to pick from at random, and you can add your own.</p>
+
+        <h2>Two ways to send</h2>
+        <table>
+          <thead><tr><th scope="col">Run this</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LiveDiscord<wbr>Notifications<wbr>Custom.bat</th><td>Opens a window where you can write a message and pick the servers. Start with this one.</td></tr>
+            <tr><th scope="row">LiveDiscord<wbr>Notifications.bat</th><td>Sends a random message to every server right away, with no window.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Set it up</h2>
+        <ol>
+          <li>Right-click the ZIP, choose <strong>Properties</strong>, tick <strong>Unblock</strong> if it is there, and press OK.</li>
+          <li>Extract it to a folder you will keep, such as C:\Scripts\LiveDiscordNotifications.</li>
+          <li>In Discord, open <strong>Server Settings</strong>, then <strong>Integrations</strong>, then <strong>Webhooks</strong>. Make a new webhook for the channel you want and copy its URL.</li>
+          <li>Run <strong>LiveDiscordNotificationsCustom.bat</strong> and press <strong>Channels</strong>. Paste the URL, press <strong>Test</strong>, then <strong>Add Channel</strong>.</li>
+          <li>Press <strong>Links</strong> and add the places you stream.</li>
+          <li>Go back and press <strong>Go Live!</strong></li>
+        </ol>
+
+        <h2>Put it on a Stream Deck</h2>
+        <p>Add a <strong>System: Open</strong> action and paste this into <strong>App / File</strong>. Change the path to match your folder, and use a folder with no spaces in its name.</p>
+        <pre><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "C:\Scripts\LiveDiscordNotifications\LiveDiscordNotificationsCustom.bat" -Quiet</code></pre>
+        <p>For a button that sends right away, use LiveDiscordNotifications.bat instead. Set up your channels first, or it has nowhere to post.</p>
+
+        <h2>Keep your webhook URLs private</h2>
+        <p>Anyone who has a webhook URL can post to that channel. This tool encrypts yours and ties them to your Windows account, so they will not work if you copy the folder to another PC. Add them again there.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>System</dt><dd>Windows 10 or 11</dd></div>
+        <div><dt>Runs on</dt><dd>PowerShell 5.1, already part of Windows</dd></div>
+        <div><dt>You need</dt><dd>A Discord server where you can make webhooks</dd></div>
+        <div><dt>Stream Deck</dt><dd>Optional</dd></div>
+        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Need help?</dt><dd><a href="https://github.com/Shad3ious/Live-Discord-Notifications/issues">Report a problem</a><br><a href="https://discord.gg/NSTVJFrGZZ">Ask on Discord</a></dd></div>
+      </dl>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>(c) 2026 Shad3ious - <a href="https://github.com/Shad3ious/Live-Discord-Notifications/blob/main/LICENSE">MIT + Commons Clause</a></p>
+    <p>Not made or endorsed by Discord or Elgato.</p>
+  </footer>
+</body>
+</html>
